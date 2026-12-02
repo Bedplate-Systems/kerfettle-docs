@@ -19,6 +19,7 @@ export default defineConfig({
         '@fontsource-variable/geist-mono',
         './src/styles/theme.css',
         './src/styles/landing.css',
+        './src/styles/playground.css',
       ],
       expressiveCode: {
         themes: ['github-light', 'github-dark-dimmed'],
@@ -26,7 +27,7 @@ export default defineConfig({
       },
       editLink: { baseUrl: 'https://github.com/Bedplate-Systems/kerfettle-docs/edit/main' },
       sidebar: [
-        { label: 'Start here', items: [{ slug: 'quickstart' }, { slug: 'editor' }] },
+        { label: 'Start here', items: [{ slug: 'quickstart' }, { slug: 'playground' }, { slug: 'editor' }] },
         { label: 'Learn Kerfettle', items: [{ slug: 'language' }, { slug: 'buffers' }] },
         { label: 'Reference', items: [{ slug: 'cli' }, { slug: 'embedding' }, { slug: 'performance' }] },
       ],

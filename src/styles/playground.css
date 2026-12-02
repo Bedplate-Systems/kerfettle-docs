@@ -1,0 +1,71 @@
+.playground {
+  margin-block: 1.6rem 2rem;
+  border: 1px solid var(--page-line);
+  border-radius: .7rem;
+  overflow: hidden;
+  color: var(--page-ink);
+}
+.playground-toolbar, .playground-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: .8rem 1rem;
+}
+.playground-toolbar { background: var(--page-panel); }
+.playground-toolbar label, .playground-reset, .playground-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font: 600 .85rem/1.4 var(--sl-font);
+}
+.playground :is(button, select) {
+  border: 1px solid var(--page-line);
+  border-radius: .36rem;
+  color: inherit;
+  background: var(--sl-color-black);
+  padding: .45rem .6rem;
+  cursor: pointer;
+}
+.playground button:disabled, .playground select:disabled { cursor: wait; opacity: .7; }
+.playground button:not(:disabled):hover { filter: brightness(1.12); }
+.playground-editor-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 1rem;
+  background: #302c25;
+  color: #decab7;
+  font: .8rem/1.5 var(--sl-font-mono);
+}
+.playground textarea {
+  display: block;
+  width: 100%;
+  min-height: 16rem;
+  padding: .85rem 1rem;
+  resize: vertical;
+  border: 0;
+  border-radius: 0;
+  background: #24221e;
+  color: #fbf1e4;
+  caret-color: #efad7f;
+  font: .86rem/1.65 var(--sl-font-mono);
+  tab-size: 4;
+}
+.playground textarea:focus-visible { outline: 2px solid #efad7f; outline-offset: -2px; }
+.playground-actions { justify-content: flex-start; }
+.playground button.playground-check { background: var(--page-button); color: var(--page-button-ink); padding: .6rem .8rem; }
+.playground-actions kbd { color: var(--page-muted); font: .73rem var(--sl-font-mono); }
+.playground-result {
+  border-top: 1px solid var(--page-line);
+  background: var(--page-panel);
+  padding: .75rem 1rem;
+  overflow-wrap: anywhere;
+  font-size: .88rem;
+}
+.playground-result button { display: block; margin-top: .55rem; font: inherit; }
+@media (max-width: 32rem) {
+  .playground textarea { font-size: .76rem; }
+  .playground-toolbar { align-items: flex-start; }
+}

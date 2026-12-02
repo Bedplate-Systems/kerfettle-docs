@@ -6,6 +6,24 @@ Install Node.js 24 and run `npm ci` followed by `npm run dev`. Run `npm run chec
 
 Starlight renders the MDX guides and provides search. The landing page uses a React and TypeScript component to switch between and copy three real code examples. The examples describe native code and can be run with the local toolchain. The code-block grammar comes from the [VS Code extension](https://github.com/Bedplate-Systems/kerfettle-vscode/blob/bdf155f/syntaxes/kerfettle.tmLanguage.json). Keep that copy aligned when syntax changes. The Kerfettle mark comes from the [Bedplate Systems brand assets](https://github.com/Bedplate-Systems/.github/tree/main/assets/kerfettle).
 
+## Browser playground
+
+The playground runs the same WebAssembly checker bridge as the VS Code extension. It fetches the compiled checker from this site and checks examples inside a Web Worker. It does not send source to a server. Update the version shown in the playground and the pinned bridge revision together when updating the compiler.
+
+To test the playground locally, install Rust with Cargo and run these commands from the documentation repository root.
+
+```sh
+git clone https://github.com/Bedplate-Systems/kerfettle-vscode.git .checker-source
+git -C .checker-source switch --detach bdf155f700d54b2de56513df831dc7349c868062
+rustup target add wasm32-unknown-unknown
+cargo build --manifest-path .checker-source/checker/Cargo.toml --target wasm32-unknown-unknown --release --locked
+cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker.wasm
+npm test
+npm run dev
+```
+
+Open the playground from the home page and run **Check code**. On Windows PowerShell, `cp` is an alias for `Copy-Item`. GitHub Actions rebuilds and tests the checker on each publish.
+
 The [compiler repository](https://github.com/Bedplate-Systems/kerfettle) owns the language specification and ABI. Keep the guides consistent with both. See [AGENTS.md](AGENTS.md) for the documentation workflow.
 
 [Apache License 2.0](LICENSE).

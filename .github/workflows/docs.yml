@@ -16,6 +16,19 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Fetch the pinned WebAssembly compiler bridge
+        uses: actions/checkout@v7
+        with:
+          repository: Bedplate-Systems/kerfettle-vscode
+          ref: bdf155f700d54b2de56513df831dc7349c868062
+          path: .checker-source
+          persist-credentials: false
+      - run: rustup target add wasm32-unknown-unknown
+      - name: Build and verify the browser compiler
+        run: |
+          cargo build --manifest-path .checker-source/checker/Cargo.toml --target wasm32-unknown-unknown --release --locked
+          cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker.wasm
+          npm test
       - run: npm run check
       - run: npm run build
       - if: github.ref == 'refs/heads/main'
