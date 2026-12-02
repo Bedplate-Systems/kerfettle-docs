@@ -71,3 +71,16 @@ export const controlFlow = {
     "}",
   ].join('\n'),
 } as const;
+
+export const integerArithmetic = {
+  label: 'Integer arithmetic',
+  file: 'arithmetic.kft',
+  source: [
+    'fn main() -> i32 {',
+    '    let quotient = -7 / 3;',
+    '    let remainder = -7 % 3;',
+    '    if quotient == -2 && remainder == -1 { return 0; }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;

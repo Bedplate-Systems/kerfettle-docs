@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { compileSource, maxSourceLength } from '../src/components/playground/checker.ts';
-import { controlFlow, firstProgram, writableSlices } from '../src/components/workbench/examples.ts';
+import { controlFlow, firstProgram, integerArithmetic, writableSlices } from '../src/components/workbench/examples.ts';
 
-const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.9.wasm', import.meta.url)));
+const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.10.wasm', import.meta.url)));
 
 test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, firstProgram.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, writableSlices.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, controlFlow.source, 'check').diagnostic, null);
+  assert.equal(compileSource(compiler, integerArithmetic.source, 'check').diagnostic, null);
 });
 
 test('UTF-8 compiler offsets select the correct UTF-16 range', () => {

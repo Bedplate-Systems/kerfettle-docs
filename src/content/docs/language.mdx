@@ -4,7 +4,7 @@ description: Functions, types, bindings, expressions and control flow.
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import { controlFlow } from '../../components/workbench/examples';
+import { controlFlow, integerArithmetic } from '../../components/workbench/examples';
 
 ## Functions and bindings
 
@@ -32,11 +32,11 @@ fn main() -> i32 {
 
 | Type | Values | Common operations |
 | --- | --- | --- |
-| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, comparisons |
-| `bool` | `true` and `false` | `!`, `==`, `!=` |
+| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, `/`, `%`, comparisons |
+| `bool` | `true` and `false` | `!`, `&&`, `||`, `==`, `!=` |
 | `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
 
-`if` and `while` require a boolean condition. Arithmetic operands have matching types. Write a negative number as `0 - 4` or `0.0 - 4.0`. Integer addition, subtraction and multiplication wrap modulo 2³². Floating-point operations use binary64 rounding in the default host environment.
+`if` and `while` require a boolean condition. Arithmetic operands have matching types. Use prefix minus to write `-4` or `-4.0`, or to negate a numeric expression. Integer addition, subtraction and multiplication wrap modulo 2³². Floating-point operations use binary64 rounding in the default host environment.
 
 ## Arrays and loops
 
@@ -57,3 +57,13 @@ This program skips nonpositive values and finds the first value between 5 and 10
 Save the program as `select.kft`. In the compiler checkout, use the [0.1.9 revision](https://github.com/Bedplate-Systems/kerfettle/tree/450eda928228a61954f3c187e99b4a732dfa80c2) and run `cargo run -- test select.kft`. The command prints `PASS select.kft` when the example succeeds. To check the same source in the browser, choose **Loop control** in the [playground](../playground/).
 
 [Control-flow specification](https://github.com/Bedplate-Systems/kerfettle/blob/450eda928228a61954f3c187e99b4a732dfa80c2/spec/control-flow.md).
+
+## Signed division and remainder
+
+For integers, `/` rounds the quotient toward zero. `%` gives the remainder, which has the sign of the dividend when nonzero. Division and remainder trap on a zero divisor when evaluated. The quotient `-2147483648 / -1` wraps to `-2147483648`, with remainder zero. Floating-point division keeps the binary64 rules.
+
+<Code code={integerArithmetic.source} lang="kerfettle" title={integerArithmetic.file} />
+
+Save this as `arithmetic.kft` and run `cargo run -- test arithmetic.kft` from the 0.1.10 compiler checkout. The command prints `PASS arithmetic.kft`. You can also choose **Integer arithmetic** in the [playground](../playground/).
+
+[Signed division and negation specification](https://github.com/Bedplate-Systems/kerfettle/blob/7776901d63c9409beb8a0650351ac8b1fadb1b52/spec/integer-division.md).

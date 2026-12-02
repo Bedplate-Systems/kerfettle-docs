@@ -3,5 +3,4 @@ dist/
 .astro/
 .checker-source/
 public/checker.wasm
-public/checker-ir.wasm
-public/checker-0.1.9.wasm
+public/checker-*.wasm
