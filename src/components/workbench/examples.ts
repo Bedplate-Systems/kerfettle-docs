@@ -117,3 +117,20 @@ export const conversions = {
     '}',
   ].join('\n'),
 } as const;
+
+export const wideIntegers = {
+  label: '64-bit integers',
+  file: 'wide-integers.kft',
+  source: [
+    'fn add_packets(total: i64, received: i32) -> i64 {',
+    '    return total + i64(received);',
+    '}',
+    '',
+    'fn main() -> i32 {',
+    '    let total: i64 = 5_000_000_000i64;',
+    '    let next = add_packets(total, 7);',
+    '    if next == 5_000_000_007i64 { return 0; }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;

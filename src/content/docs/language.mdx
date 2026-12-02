@@ -4,7 +4,7 @@ description: Functions, types, bindings, expressions and control flow.
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import { bitFlags, controlFlow, conversions, integerArithmetic } from '../../components/workbench/examples';
+import { bitFlags, controlFlow, conversions, integerArithmetic, wideIntegers } from '../../components/workbench/examples';
 
 ## Functions and bindings
 
@@ -35,6 +35,7 @@ Use `let count: i32 = 7;` or `var total: f64 = 0.0;` to specify a scalar type. W
 | Type | Values | Common operations |
 | --- | --- | --- |
 | `i32` | Signed 32-bit integers, such as `42`, `0xFF` and `0b1010` | `+`, `-`, `*`, `/`, `%`, bitwise operators, comparisons |
+| `i64` | Signed 64-bit integers, such as `5_000_000_000i64` | Arithmetic, bitwise operators, comparisons |
 | `bool` | `true` and `false` | `!`, `&&`, `||`, `==`, `!=` |
 | `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
 
@@ -95,3 +96,13 @@ Use `f64(value)` to convert an `i32` exactly. Use `i32(value)` on an `f64` to di
 <Code code={conversions.source} lang="kerfettle" title={conversions.file} />
 
 Save this as `conversions.kft` and run `cargo run -- test conversions.kft` with compiler 0.1.13. A successful run prints `PASS conversions.kft`. Choose **Numeric conversions** to check the same program in the [playground](../playground/). [Conversion rules](https://github.com/Bedplate-Systems/kerfettle/blob/7f1e1919f51757a803fd3549c9ec6d951bac6873/spec/conversions.md).
+
+## Signed 64-bit integers
+
+Use `i64` to hold values outside the signed 32-bit range. Append `i64` to a literal, or convert an existing `i32` with `i64(value)`. Use operands of the same type in arithmetic and comparisons. The example adds an `i32` increment to a 64-bit counter.
+
+<Code code={wideIntegers.source} lang="kerfettle" title={wideIntegers.file} />
+
+Save this as `wide-integers.kft` and run `cargo run -- test wide-integers.kft` with compiler 0.1.14. A successful run prints `PASS wide-integers.kft`. Choose **64-bit integers** to check the same program in the [playground](../playground/).
+
+A narrowing conversion with `i32(value)` traps on overflow. A conversion from `i64` to `f64` can round. Indices and lengths use `i32`, and the C ABI represents an `i64` parameter or result as `int64_t`. [Full i64 rules](https://github.com/Bedplate-Systems/kerfettle/blob/6c2fa9b5cb469e186f8f9375757c70d060d9a760/spec/i64.md).
