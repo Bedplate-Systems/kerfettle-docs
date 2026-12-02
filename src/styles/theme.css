@@ -1,0 +1,75 @@
+:root {
+  --sl-font: 'Geist Variable', system-ui, sans-serif;
+  --sl-font-mono: 'Geist Mono Variable', monospace;
+  --sl-content-width: 46rem;
+  --sl-sidebar-width: 17rem;
+  --sl-color-accent-low: #372b20;
+  --sl-color-accent: #d28453;
+  --sl-color-accent-high: #f3b990;
+  --sl-color-white: #f8f3eb;
+  --sl-color-gray-1: #ede6db;
+  --sl-color-gray-2: #c4bcb0;
+  --sl-color-gray-3: #aca498;
+  --sl-color-gray-4: #756d62;
+  --sl-color-gray-5: #51493e;
+  --sl-color-gray-6: #2b2924;
+  --sl-color-black: #201f1b;
+  --page-ink: #f8f3eb;
+  --page-muted: #c4bcb0;
+  --page-line: #494237;
+  --page-accent: #efad7f;
+  --page-panel: #2a2721;
+  --page-button: #eeab7b;
+  --page-button-ink: #291a11;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f4e3d4;
+  --sl-color-accent: #91401f;
+  --sl-color-accent-high: #6a2d16;
+  --sl-color-white: #25221d;
+  --sl-color-gray-1: #37312a;
+  --sl-color-gray-2: #524a40;
+  --sl-color-gray-3: #6a6053;
+  --sl-color-gray-4: #887b6b;
+  --sl-color-gray-5: #b7ac9a;
+  --sl-color-gray-6: #e7ded0;
+  --sl-color-gray-7: #f0e9df;
+  --sl-color-black: #faf6ef;
+  --page-ink: #25221d;
+  --page-muted: #5e554a;
+  --page-line: #dbd0c0;
+  --page-accent: #91401f;
+  --page-panel: #f1e9dc;
+  --page-button: #863f24;
+  --page-button-ink: #fffaf3;
+}
+
+.site-title, .site-title:hover {
+  color: var(--page-ink);
+  font-weight: 720;
+  letter-spacing: -.05em;
+}
+
+[data-theme='dark'] .site-title img { filter: brightness(0) invert(1); }
+
+header.header, .sidebar-pane, .right-sidebar {
+  border-color: var(--page-line);
+}
+
+.sl-markdown-content {
+  line-height: 1.75;
+}
+
+.sl-markdown-content :is(h2, h3) { letter-spacing: -.035em; }
+
+.sl-markdown-content :is(th, td) { border-color: var(--page-line); }
+.sl-markdown-content th { background: var(--page-panel); }
+
+#_top { letter-spacing: -.055em; }
+#starlight__sidebar a[aria-current='page'] {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+}
+.expressive-code { --ec-brdRad: .55rem; }
+.sl-markdown-content :not(pre) > code { border-radius: .24rem; }

@@ -1,0 +1,47 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import CodeWorkbench from './workbench/CodeWorkbench';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const paths = [
+  { href: 'quickstart', title: 'Build your first program', description: 'Set up the compiler, run a .kft file and check its result.', icon: 'laptop' },
+  { href: 'language', title: 'Learn the language', description: 'Functions, scalar types, arrays and bounded loops.', icon: 'open-book' },
+  { href: 'embedding', title: 'Embed Kerfettle in C or C++', description: 'Link a native object and pass application buffers through the C ABI.', icon: 'puzzle' },
+  { href: 'cli', title: 'Look up a compiler command', description: 'Build an object, inspect LLVM IR or troubleshoot your toolchain.', icon: 'seti:shell' },
+] as const;
+---
+
+<div class="landing not-content">
+  <section class="landing-hero">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span aria-hidden="true"></span> Kerfettle 0.1.8</p>
+      <h1 id="_top">Native code.<br /><em>Explicit data.</em></h1>
+      <p class="hero-description">Kerfettle is an experimental systems language for native CPU programs and compute kernels that work with your existing C and C++ code.</p>
+      <div class="hero-actions">
+        <a class="landing-primary" href={base + '/quickstart/'}>Get started <Icon name="right-arrow" size="1rem" /></a>
+        <a class="landing-secondary" href={base + '/editor/'}>Set up VS Code <Icon name="right-arrow" size="1rem" /></a>
+      </div>
+      <p class="hero-platforms">Windows x64 <span></span> Linux x64 <span></span> Apache-2.0</p>
+    </div>
+    <CodeWorkbench client:load />
+  </section>
+  <section class="landing-guides" aria-labelledby="guides-heading">
+    <div class="guides-heading">
+      <h2 id="guides-heading">Documentation</h2>
+      <a href={base + '/performance/'}>Benchmarks <Icon name="right-arrow" size="1rem" /></a>
+    </div>
+    <div class="guide-grid">
+      {paths.map(({ href, title, description, icon }) => (
+        <a class="guide-link" href={base + '/' + href + '/'}>
+          <span class="guide-icon"><Icon name={icon} size="1.25rem" /></span>
+          <span><strong>{title}</strong><span>{description}</span></span>
+          <Icon name="right-arrow" size="1rem" />
+        </a>
+      ))}
+    </div>
+  </section>
+  <footer class="landing-footer">
+    <span>Kerfettle by <a href="https://github.com/Bedplate-Systems">Bedplate Systems</a></span>
+    <a href="https://github.com/Bedplate-Systems/kerfettle-docs">Documentation source</a>
+  </footer>
+</div>

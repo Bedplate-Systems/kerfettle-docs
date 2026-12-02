@@ -7,7 +7,7 @@ description: Functions, types, bindings, expressions and control flow.
 
 Functions have explicitly typed parameters and results. Calls can refer to functions later in the same file. All reachable paths in a function must return a value of its declared type. An executable starts at `fn main() -> i32`.
 
-```text
+```kerfettle title="threshold.kft"
 fn threshold(value: i32, minimum: i32) -> bool {
     return value >= minimum;
 }

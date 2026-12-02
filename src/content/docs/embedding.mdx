@@ -3,6 +3,9 @@ title: Embed Kerfettle in C or C++
 description: Build a native object and pass application buffers through the C ABI.
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import { cppHost, writableSlices } from '../../components/workbench/examples';
+
 ## Build and link the example
 
 Use [the compiler checkout and toolchain](../quickstart/). The example links an existing C++ caller to a Kerfettle object. Run these commands in the compiler repository root.
@@ -28,3 +31,17 @@ For C++ declare the function with `extern "C"`. Keep pointer and length adjacent
 Keep the storage aligned, initialized and alive for the call. Supply writable storage for a writable slice. A null pointer is valid with length zero. Negative lengths and nonempty null pointers trap. The host must ensure the allocation covers the given length and prevent conflicting concurrent access.
 
 The [batch kernel](https://github.com/Bedplate-Systems/kerfettle/blob/main/tests/integration/batch-distance.kft) checks equal lengths before writing and reports a mismatch with status 1. [Host ABI specification](https://github.com/Bedplate-Systems/kerfettle/blob/main/ABI.md).
+
+## Write results into a caller-owned buffer
+
+Save the kernel and caller using the filenames above their code blocks. The kernel adds corresponding inputs up to the shortest buffer length. The caller checks both output elements before exiting.
+
+<Code code={writableSlices.source} lang="kerfettle" title={writableSlices.file} />
+<Code code={cppHost.source} lang="cpp" title={cppHost.file} />
+
+```sh
+cargo run -- build add-pairs.kft --object -o add-pairs.o
+clang++ caller.cpp add-pairs.o -o add-pairs-demo
+```
+
+Run `./add-pairs-demo` on Linux. On Windows link as `add-pairs-demo.exe` and run `.\add-pairs-demo.exe`. The process exits with code zero when both outputs are correct.

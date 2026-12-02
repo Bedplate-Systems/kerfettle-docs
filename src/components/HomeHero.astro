@@ -1,0 +1,9 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import Landing from './Landing.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
+---
+
+{isHome ? <Landing /> : <DefaultHero><slot /></DefaultHero>}

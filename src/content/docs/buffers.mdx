@@ -3,6 +3,9 @@ title: Arrays, slices and bounded loops
 description: Read and write borrowed buffers and iterate over shared valid indices.
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import { writableSlices } from '../../components/workbench/examples';
+
 | Declaration or value | What it provides |
 | --- | --- |
 | `[10, 20, 12]` | A fixed-size local `i32` array |
@@ -13,14 +16,7 @@ Read an element with `buffer[i]` and the element count with `buffer.len`. A read
 
 ## Iterate across multiple buffers
 
-```text
-fn add_pairs(a: []i32, b: []i32, out: []var i32) -> i32 {
-    for i in a, b, out {
-        out[i] = a[i] + b[i];
-    }
-    return 0;
-}
-```
+<Code code={writableSlices.source} lang="kerfettle" title={writableSlices.file} />
 
 The loop visits zero-based indices up to the shortest listed buffer length. The remaining elements of longer buffers stay as they were. An empty buffer skips the body. The loop gives `i` an immutable binding scoped to its body. The compiler can omit redundant checks for direct indexing of the listed buffers at `i`. `a[i + 1]` retains its normal check.
 

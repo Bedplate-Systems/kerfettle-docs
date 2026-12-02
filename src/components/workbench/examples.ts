@@ -1,0 +1,52 @@
+export const firstProgram = {
+  label: 'First program',
+  file: 'first.kft',
+  summary: 'Adds three integers and returns exit code 0 when the sum is correct.',
+  source: [
+    'fn main() -> i32 {',
+    '    let values = [10, 20, 12];',
+    '    var total = 0;',
+    '    for i in values {',
+    '        total = total + values[i];',
+    '    }',
+    '    if total == 42 { return 0; }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;
+
+export const writableSlices = {
+  label: 'Writable slices',
+  file: 'add-pairs.kft',
+  summary: 'Writes one result per pair up to the shortest buffer length.',
+  source: [
+    'fn add_pairs(a: []i32, b: []i32, out: []var i32) -> i32 {',
+    '    for i in a, b, out {',
+    '        out[i] = a[i] + b[i];',
+    '    }',
+    '    return 0;',
+    '}',
+  ].join('\n'),
+} as const;
+
+export const cppHost = {
+  label: 'C++ host',
+  file: 'caller.cpp',
+  summary: 'Calls the compiled add_pairs kernel with pointers and element counts.',
+  source: [
+    '#include <cstdint>',
+    '',
+    'extern "C" int32_t add_pairs(const int32_t*, int32_t,',
+    '                             const int32_t*, int32_t,',
+    '                             int32_t*, int32_t);',
+    '',
+    'int main() {',
+    '    const int32_t a[] = {1, 2}, b[] = {3, 4};',
+    '    int32_t out[2] = {};',
+    '    return add_pairs(a, 2, b, 2, out, 2) != 0',
+    '        || out[0] != 4 || out[1] != 6;',
+    '}',
+  ].join('\n'),
+} as const;
+
+export const examples = [firstProgram, writableSlices, cppHost] as const;

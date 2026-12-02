@@ -5,14 +5,27 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "engines": {
     "node": ">=24"
   },
   "dependencies": {
-    "astro": "7.4.14",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/react": "^7.1.9",
     "@astrojs/starlight": "0.43.2",
-    "@astrojs/markdown-remark": "^7.3.0"
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "astro": "7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
   }
 }

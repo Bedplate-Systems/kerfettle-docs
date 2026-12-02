@@ -3,6 +3,9 @@ title: Build your first program
 description: Set up the Kerfettle toolchain and compile a native program.
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import { firstProgram } from '../../components/workbench/examples';
+
 ## Set up the toolchain
 
 Install stable Rust with Cargo, Git and Clang with opaque-pointer LLVM support. Use a host C linker. On Windows x64, open an x64 Visual Studio Developer PowerShell with the C++ workload and Windows SDK. On Linux x64, install Clang and your distribution's development toolchain.
@@ -30,17 +33,7 @@ cargo run -- test examples/sum.kft
 
 Save this as `first.kft` in the compiler repository root.
 
-```text
-fn main() -> i32 {
-    let values = [10, 20, 12];
-    var total = 0;
-    for i in values {
-        total = total + values[i];
-    }
-    if total == 42 { return 0; }
-    return 1;
-}
-```
+<Code code={firstProgram.source} lang="kerfettle" title={firstProgram.file} />
 
 ```sh
 cargo run -- run first.kft
