@@ -4,7 +4,7 @@ description: Functions, types, bindings, expressions and control flow.
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import { controlFlow, integerArithmetic } from '../../components/workbench/examples';
+import { bitFlags, controlFlow, integerArithmetic } from '../../components/workbench/examples';
 
 ## Functions and bindings
 
@@ -32,7 +32,7 @@ fn main() -> i32 {
 
 | Type | Values | Common operations |
 | --- | --- | --- |
-| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, `/`, `%`, comparisons |
+| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, `/`, `%`, bitwise operators, comparisons |
 | `bool` | `true` and `false` | `!`, `&&`, `||`, `==`, `!=` |
 | `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
 
@@ -67,3 +67,13 @@ For integers, `/` rounds the quotient toward zero. `%` gives the remainder, whic
 Save this as `arithmetic.kft` and run `cargo run -- test arithmetic.kft` from the 0.1.10 compiler checkout. The command prints `PASS arithmetic.kft`. You can also choose **Integer arithmetic** in the [playground](../playground/).
 
 [Signed division and negation specification](https://github.com/Bedplate-Systems/kerfettle/blob/7776901d63c9409beb8a0650351ac8b1fadb1b52/spec/integer-division.md).
+
+## Bit flags and shifts
+
+Use `|` to set bits, `&` to test or keep bits, `^` to toggle bits, and `~` to invert them. Both shift operands are `i32`. For example, `1 << true` highlights `true` as a type error. A shift count outside 0 through 31 traps when evaluated. Right shift fills the high bits with copies of the original sign bit, so `-7 >> 1` is `-4`. Left shift discards bits beyond the high end.
+
+<Code code={bitFlags.source} lang="kerfettle" title={bitFlags.file} />
+
+The example starts with read and write flags, toggles execute and clears write. Save it as `flags.kft` and run `cargo run -- test flags.kft` from the 0.1.11 compiler checkout. The command prints `PASS flags.kft`. You can also choose **Bit flags** in the [playground](../playground/).
+
+[Bitwise rules and precedence](https://github.com/Bedplate-Systems/kerfettle/blob/a9ecf6ca3256f2012ddbc1d88944ac46bb5c674e/spec/bitwise.md).

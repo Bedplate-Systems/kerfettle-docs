@@ -84,3 +84,20 @@ export const integerArithmetic = {
     '}',
   ].join('\n'),
 } as const;
+
+export const bitFlags = {
+  label: 'Bit flags',
+  file: 'flags.kft',
+  source: [
+    'fn main() -> i32 {',
+    '    let read = 1;',
+    '    let write = 1 << 1;',
+    '    let execute = 1 << 2;',
+    '    var flags = read | write;',
+    '    flags = flags ^ execute;',
+    '    flags = flags & ~write;',
+    '    if flags & execute != 0 && flags & write == 0 { return 0; }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;

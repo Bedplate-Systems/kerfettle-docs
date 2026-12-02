@@ -1,10 +1,10 @@
 # Kerfettle documentation
 
-The guides describe Kerfettle 0.1.10, from a first program through C and C++ integration. Read the [documentation site](https://bedplate-systems.github.io/kerfettle-docs/) or browse the [MDX source](src/content/docs).
+The guides describe Kerfettle 0.1.11, from a first program through C and C++ integration. Read the [documentation site](https://bedplate-systems.github.io/kerfettle-docs/) or browse the [MDX source](src/content/docs).
 
 Install Node.js 24 and run `npm ci` followed by `npm run dev`. Run `npm run check` for TypeScript and Astro checks, then `npm run build` to produce the static site. GitHub Actions builds pull requests and publishes pushes to `main` to GitHub Pages.
 
-Starlight renders the MDX guides and provides search. The landing page uses a React and TypeScript component to switch between and copy three real code examples. The examples describe native code and can be run with the local toolchain. The code-block grammar comes from the [VS Code extension](https://github.com/Bedplate-Systems/kerfettle-vscode/blob/1fc01d5d8fe7fa8c760db6069e806d139d0f6ba8/syntaxes/kerfettle.tmLanguage.json). Keep that copy aligned when syntax changes. The Kerfettle mark comes from the [Bedplate Systems brand assets](https://github.com/Bedplate-Systems/.github/tree/main/assets/kerfettle).
+Starlight renders the MDX guides and provides search. The landing page uses a React and TypeScript component to switch between and copy three real code examples. The examples describe native code and can be run with the local toolchain. The code-block grammar comes from the [VS Code extension](https://github.com/Bedplate-Systems/kerfettle-vscode/blob/9de82ac829fe1db21245ef130107001d78709f3a/syntaxes/kerfettle.tmLanguage.json). Keep that copy aligned when syntax changes. The Kerfettle mark comes from the [Bedplate Systems brand assets](https://github.com/Bedplate-Systems/.github/tree/main/assets/kerfettle).
 
 ## Browser playground
 
@@ -14,10 +14,10 @@ To test the playground locally, install Rust with Cargo and run these commands f
 
 ```sh
 git clone https://github.com/Bedplate-Systems/kerfettle-vscode.git .checker-source
-git -C .checker-source switch --detach 1fc01d5d8fe7fa8c760db6069e806d139d0f6ba8
+git -C .checker-source switch --detach 9de82ac829fe1db21245ef130107001d78709f3a
 rustup target add wasm32-unknown-unknown
 cargo build --manifest-path .checker-source/checker/Cargo.toml --target wasm32-unknown-unknown --release --locked
-cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker-0.1.10.wasm
+cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker-0.1.11.wasm
 npm test
 npm run dev
 ```
