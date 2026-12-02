@@ -1,0 +1,30 @@
+---
+title: Embed Kerfettle in C or C++
+description: Build a native object and pass application buffers through the C ABI.
+---
+
+## Build and link the example
+
+Use [the compiler checkout and toolchain](../quickstart/). The example links an existing C++ caller to a Kerfettle object. Run these commands in the compiler repository root.
+
+```sh
+cargo run -- build tests/integration/distance.kft --object -o distance.o
+clang++ tests/integration/distance.cpp distance.o -o distance-demo
+```
+
+On Linux run `./distance-demo`. On Windows name the link output `distance-demo.exe` and run `.\distance-demo.exe`. A successful run exits with code zero after checking the computed result.
+
+## Match the host signature
+
+| Kerfettle | C declaration |
+| --- | --- |
+| `i32` | `int32_t` |
+| `f64` | `double` |
+| `[]i32` or `[]f64` | `const int32_t*` or `const double*`, followed by `int32_t length` |
+| `[]var i32` or `[]var f64` | `int32_t*` or `double*`, followed by `int32_t length` |
+
+For C++ declare the function with `extern "C"`. Keep pointer and length adjacent for each slice. Functions involving `bool` have internal linkage. Use numeric types at an exported ABI.
+
+Keep the storage aligned, initialized and alive for the call. Supply writable storage for a writable slice. A null pointer is valid with length zero. Negative lengths and nonempty null pointers trap. The host must ensure the allocation covers the given length and prevent conflicting concurrent access.
+
+The [batch kernel](https://github.com/Bedplate-Systems/kerfettle/blob/main/tests/integration/batch-distance.kft) checks equal lengths before writing and reports a mismatch with status 1. [Host ABI specification](https://github.com/Bedplate-Systems/kerfettle/blob/main/ABI.md).

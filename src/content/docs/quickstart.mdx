@@ -1,0 +1,49 @@
+---
+title: Build your first program
+description: Set up the Kerfettle toolchain and compile a native program.
+---
+
+## Set up the toolchain
+
+Install stable Rust with Cargo, Git and Clang with opaque-pointer LLVM support. Use a host C linker. On Windows x64, open an x64 Visual Studio Developer PowerShell with the C++ workload and Windows SDK. On Linux x64, install Clang and your distribution's development toolchain.
+
+```sh
+git clone https://github.com/Bedplate-Systems/kerfettle.git
+cd kerfettle
+git switch --detach 9e418b0bd03a1be61029bd2008a3b59e47a31ef5
+cargo build --locked
+cargo run -- --version
+```
+
+The last command prints `kerfettle 0.1.8`. Run the remaining commands from the compiler repository root.
+
+## Run the checked-in example
+
+```sh
+cargo run -- check examples/sum.kft
+cargo run -- test examples/sum.kft
+```
+
+`check` finishes silently when it succeeds. `test` prints `PASS` and the file path. It builds and runs the example and expects exit code zero.
+
+## Write a program
+
+Save this as `first.kft` in the compiler repository root.
+
+```text
+fn main() -> i32 {
+    let values = [10, 20, 12];
+    var total = 0;
+    for i in values {
+        total = total + values[i];
+    }
+    if total == 42 { return 0; }
+    return 1;
+}
+```
+
+```sh
+cargo run -- run first.kft
+```
+
+The program checks its sum and exits with code zero. Its interface is an exit status. Use [the CLI reference](../cli/) to save an executable or inspect the generated LLVM IR.

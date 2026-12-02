@@ -1,0 +1,28 @@
+---
+title: Compiler CLI
+description: Check, compile, run and troubleshoot Kerfettle programs.
+---
+
+The examples use the executable name `kerfettle`. When running from the compiler checkout, use `cargo run --` before the same arguments.
+
+| Command | Result |
+| --- | --- |
+| `kerfettle --version` | Prints the compiler version |
+| `kerfettle --help` | Lists commands |
+| `kerfettle check FILE` | Checks the module without running Clang |
+| `kerfettle emit-ir FILE` | Writes LLVM IR to standard output |
+| `kerfettle build FILE -o OUTPUT` | Builds a native executable |
+| `kerfettle build FILE --object -o kernel.o` | Writes a host object file |
+| `kerfettle run FILE` | Builds and runs in temporary storage and returns the program status |
+| `kerfettle test FILE...` | Builds and runs each file and checks for exit code zero |
+
+Use a distinct output path. Executable builds, `run` and `test` require `fn main() -> i32`. Object files can export kernels without `main`.
+
+## Diagnose a failed build
+
+- **An error points to your source.** Run `check` first. Fix the earliest error and repeat. Compiler byte offsets refer to UTF-8 bytes.
+- **Clang cannot start.** Run `clang --version` in the same shell. Set `KERFETTLE_CLANG` to the executable if it lives outside `PATH`.
+- **Windows cannot link.** Use an x64 Visual Studio developer shell with the Windows SDK. Keep the application, Clang target and Kerfettle object on the same architecture.
+- **A process traps when passing a slice.** Check the pointer, signed length and every indexed access. The length counts elements.
+
+In PowerShell use `$env:KERFETTLE_CLANG = 'C:/path/to/clang.exe'`. In a POSIX shell use `export KERFETTLE_CLANG=/path/to/clang`.

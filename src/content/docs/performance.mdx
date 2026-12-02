@@ -1,0 +1,10 @@
+---
+title: Read and reproduce benchmarks
+description: Understand the hardware, workload and scope of published speed measurements.
+---
+
+The benchmark repository publishes median times, ranges, input sizes, toolchains, commands and raw samples. It covers integer recurrence, integer buffer sums, floating-point reductions and writing squared coordinate differences into a caller-owned buffer. [Result tables and reproduction commands](https://github.com/Bedplate-Systems/kerfettle-benchmarks#readme).
+
+Start by choosing the workload closest to yours. Check what each measured interval includes and whether it uses data served by cache. Compare implementations on the same hardware, inputs and numerical rules. The harness verifies correctness against independent references before treating timings as usable.
+
+In the 0.1.8 batch series, the bounded loop's median was lower than Clang C++ at the two smallest footprints and close at 96 MiB. That series measures one CPU thread and one kernel. Use an application-level run to evaluate end-to-end effects. [Batch measurement details](https://github.com/Bedplate-Systems/kerfettle-benchmarks/tree/806d343#batched-squared-differences--windows-x64).

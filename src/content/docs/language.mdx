@@ -1,0 +1,42 @@
+---
+title: Language fundamentals
+description: Functions, types, bindings, expressions and control flow.
+---
+
+## Functions and bindings
+
+Functions have explicitly typed parameters and results. Calls can refer to functions later in the same file. All reachable paths in a function must return a value of its declared type. An executable starts at `fn main() -> i32`.
+
+```text
+fn threshold(value: i32, minimum: i32) -> bool {
+    return value >= minimum;
+}
+
+fn main() -> i32 {
+    let minimum = 5;
+    var value = 0;
+    while value < minimum {
+        value = value + 1;
+    }
+    if threshold(value, minimum) { return 0; }
+    return 1;
+}
+```
+
+`let` binds an immutable value. `var` permits reassignment with the same type. A local is visible from after initialization until the end of its block. A name already visible in a block cannot be redeclared there.
+
+## Types and expressions
+
+| Type | Values | Common operations |
+| --- | --- | --- |
+| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, comparisons |
+| `bool` | `true` and `false` | `!`, `==`, `!=` |
+| `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
+
+`if` and `while` require a boolean condition. Arithmetic operands have matching types. Write a negative number as `0 - 4` or `0.0 - 4.0`. Integer addition, subtraction and multiplication wrap modulo 2³². Floating-point operations use binary64 rounding in the default host environment.
+
+## Arrays and loops
+
+A local array such as `[4, 9, 2]` holds a fixed number of `i32` elements. Assigning an array to another binding copies its elements. Use [the buffer guide](../buffers/) for indexing, borrowed parameters and bounded iteration.
+
+[Scalar core specification](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/core.md) · [Floating-point rules](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/floating-point.md).
