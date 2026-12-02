@@ -3,6 +3,9 @@ title: Language fundamentals
 description: Functions, types, bindings, expressions and control flow.
 ---
 
+import { Code } from '@astrojs/starlight/components';
+import { controlFlow } from '../../components/workbench/examples';
+
 ## Functions and bindings
 
 Functions have explicitly typed parameters and results. Calls can refer to functions later in the same file. All reachable paths in a function must return a value of its declared type. An executable starts at `fn main() -> i32`.
@@ -49,23 +52,8 @@ Use `break;` to leave the nearest loop. Use `continue;` to skip the rest of the 
 
 This program skips nonpositive values and finds the first value between 5 and 10 inclusive.
 
-```text
-fn main() -> i32 {
-    let values = [0, 3, 7, 9];
-    var result = 0;
-    for i in values {
-        let value = values[i];
-        if value <= 0 { continue; }
-        if value >= 5 && value <= 10 {
-            result = value;
-            break;
-        }
-    }
-    if result == 7 { return 0; }
-    return 1;
-}
-```
+<Code code={controlFlow.source} lang="kerfettle" title={controlFlow.file} />
 
-Save the program as `select.kft`. In the compiler checkout, use the [0.1.9 revision](https://github.com/Bedplate-Systems/kerfettle/tree/450eda928228a61954f3c187e99b4a732dfa80c2) and run `cargo run -- test select.kft`. The command prints `PASS select.kft` when the example succeeds. The playground currently uses compiler 0.1.8.
+Save the program as `select.kft`. In the compiler checkout, use the [0.1.9 revision](https://github.com/Bedplate-Systems/kerfettle/tree/450eda928228a61954f3c187e99b4a732dfa80c2) and run `cargo run -- test select.kft`. The command prints `PASS select.kft` when the example succeeds. To check the same source in the browser, choose **Loop control** in the [playground](../playground/).
 
 [Control-flow specification](https://github.com/Bedplate-Systems/kerfettle/blob/450eda928228a61954f3c187e99b4a732dfa80c2/spec/control-flow.md).

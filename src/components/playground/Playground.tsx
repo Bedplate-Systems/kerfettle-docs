@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowCounterClockwiseIcon, CheckCircleIcon, CodeBlockIcon, TerminalWindowIcon } from '@phosphor-icons/react';
-import { firstProgram, writableSlices } from '../workbench/examples';
+import { controlFlow, firstProgram, writableSlices } from '../workbench/examples';
 import { maxSourceLength } from './checker';
 import type { CompileMode } from './checker';
 import IrOutput from './IrOutput';
 import type { CheckResult } from './check.worker';
 
-const examples = [firstProgram, writableSlices] as const;
+const examples = [firstProgram, writableSlices, controlFlow] as const;
 type ExampleFile = (typeof examples)[number]['file'];
 type Status = CheckResult | { kind: 'ready' | 'checking' };
 
@@ -52,7 +52,7 @@ export default function Playground() {
       };
       worker.onmessage = (event: MessageEvent<CheckResult>) => finish(event.data);
       worker.onerror = () => finish({ kind: 'unavailable' });
-      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker-ir.wasm', window.location.origin);
+      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker-0.1.9.wasm', window.location.origin);
       worker.postMessage({ source, url: url.href, mode });
     } catch {
       pending.current?.();
@@ -114,7 +114,7 @@ export default function Playground() {
         <kbd>Ctrl / ⌘ + Enter</kbd>
       </div>
       <div className="playground-result" id="playground-result" role="status" data-status={status.kind}>
-        {status.kind === 'ready' && 'Kerfettle 0.1.8 · Browser compiler'}
+        {status.kind === 'ready' && 'Kerfettle 0.1.9 · Browser compiler'}
         {status.kind === 'checking' && 'Checking the source…'}
         {output && !diagnostic && (output.ir === null ? 'Check passed. No compiler errors.' : 'LLVM IR generated.')}
         {status.kind === 'unavailable' && 'The browser compiler could not finish. Try again or check a smaller example.'}

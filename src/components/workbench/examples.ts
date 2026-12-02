@@ -50,3 +50,24 @@ export const cppHost = {
 } as const;
 
 export const examples = [firstProgram, writableSlices, cppHost] as const;
+
+export const controlFlow = {
+  label: 'Loop control',
+  file: 'select.kft',
+  source: [
+    "fn main() -> i32 {",
+    "    let values = [0, 3, 7, 9];",
+    "    var result = 0;",
+    "    for i in values {",
+    "        let value = values[i];",
+    "        if value <= 0 { continue; }",
+    "        if value >= 5 && value <= 10 {",
+    "            result = value;",
+    "            break;",
+    "        }",
+    "    }",
+    "    if result == 7 { return 0; }",
+    "    return 1;",
+    "}",
+  ].join('\n'),
+} as const;

@@ -20,14 +20,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: Bedplate-Systems/kerfettle-vscode
-          ref: eea31a93612fe071b7aac9926f86976677c850a9
+          ref: 3faaeff4aec8dcb1a5b7d5c0ef778877c267946f
           path: .checker-source
           persist-credentials: false
       - run: rustup target add wasm32-unknown-unknown
       - name: Build and verify the browser compiler
         run: |
           cargo build --manifest-path .checker-source/checker/Cargo.toml --target wasm32-unknown-unknown --release --locked
-          cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker-ir.wasm
+          cp .checker-source/checker/target/wasm32-unknown-unknown/release/kerfettle_editor_checker.wasm public/checker-0.1.9.wasm
           npm test
       - run: npm run check
       - run: npm run build
