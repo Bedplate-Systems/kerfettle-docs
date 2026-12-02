@@ -9,15 +9,20 @@ type ExampleFile = (typeof examples)[number]['file'];
 type Status = CheckResult | { kind: 'ready' | 'checking' };
 
 export default function Playground() {
+  const [ready, setReady] = useState(false);
   const [file, setFile] = useState<ExampleFile>(firstProgram.file);
   const [source, setSource] = useState<string>(firstProgram.source);
   const [status, setStatus] = useState<Status>({ kind: 'ready' });
   const pending = useRef<(() => void) | null>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
   const busy = status.kind === 'checking';
+  const controlsDisabled = !ready || busy;
   const diagnostic = status.kind === 'checked' ? status.diagnostic : null;
 
-  useEffect(() => () => pending.current?.(), []);
+  useEffect(() => {
+    setReady(true);
+    return () => pending.current?.();
+  }, []);
 
   function loadExample(next: ExampleFile) {
     const example = examples.find((item) => item.file === next);
@@ -63,11 +68,11 @@ export default function Playground() {
       <div className="playground-toolbar">
         <label>
           Example
-          <select value={file} disabled={busy} onChange={(event) => loadExample(event.target.value as ExampleFile)}>
+          <select value={file} disabled={controlsDisabled} onChange={(event) => loadExample(event.target.value as ExampleFile)}>
             {examples.map((example) => <option key={example.file} value={example.file}>{example.label}</option>)}
           </select>
         </label>
-        <button type="button" className="playground-reset" disabled={busy} onClick={() => loadExample(file)}>
+        <button type="button" className="playground-reset" disabled={controlsDisabled} onClick={() => loadExample(file)}>
           <ArrowCounterClockwiseIcon size={16} aria-hidden="true" /> Reset
         </button>
       </div>
@@ -78,7 +83,7 @@ export default function Playground() {
         id="playground-source"
         ref={editor}
         value={source}
-        readOnly={busy}
+        readOnly={controlsDisabled}
         maxLength={maxSourceLength}
         spellCheck={false}
         autoCapitalize="off"
@@ -97,8 +102,8 @@ export default function Playground() {
         }}
       />
       <div className="playground-actions">
-        <button type="button" className="playground-check" disabled={busy} onClick={runCheck}>
-          <CheckCircleIcon size={17} aria-hidden="true" /> {busy ? 'Checking…' : 'Check code'}
+        <button type="button" className="playground-check" disabled={controlsDisabled} onClick={runCheck}>
+          <CheckCircleIcon size={17} aria-hidden="true" /> {!ready ? 'Loading editor…' : busy ? 'Checking…' : 'Check code'}
         </button>
         <kbd>Ctrl / ⌘ + Enter</kbd>
       </div>
