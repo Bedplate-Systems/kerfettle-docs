@@ -40,3 +40,32 @@ fn main() -> i32 {
 A local array such as `[4, 9, 2]` holds a fixed number of `i32` elements. Assigning an array to another binding copies its elements. Use [the buffer guide](../buffers/) for indexing, borrowed parameters and bounded iteration.
 
 [Scalar core specification](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/core.md) · [Floating-point rules](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/floating-point.md).
+
+## Loop jumps and short-circuit conditions in 0.1.9
+
+Use `break;` to leave the nearest loop. Use `continue;` to skip the rest of the nearest loop iteration. In a bounded `for`, the index still advances. In a `while`, execution returns to the condition.
+
+`&&` and `||` take two booleans. They evaluate the left side first. A false left side skips the right side of `&&`, and a true left side skips the right side of `||`. The compiler checks the types of both sides. `&&` binds more tightly than `||` and comparisons bind more tightly than both.
+
+This program skips nonpositive values and finds the first value between 5 and 10 inclusive.
+
+```text
+fn main() -> i32 {
+    let values = [0, 3, 7, 9];
+    var result = 0;
+    for i in values {
+        let value = values[i];
+        if value <= 0 { continue; }
+        if value >= 5 && value <= 10 {
+            result = value;
+            break;
+        }
+    }
+    if result == 7 { return 0; }
+    return 1;
+}
+```
+
+Save the program as `select.kft`. In the compiler checkout, use the [0.1.9 revision](https://github.com/Bedplate-Systems/kerfettle/tree/450eda928228a61954f3c187e99b4a732dfa80c2) and run `cargo run -- test select.kft`. The command prints `PASS select.kft` when the example succeeds. The playground currently uses compiler 0.1.8.
+
+[Control-flow specification](https://github.com/Bedplate-Systems/kerfettle/blob/450eda928228a61954f3c187e99b4a732dfa80c2/spec/control-flow.md).
