@@ -9,4 +9,4 @@ Choose an example, edit its source and select **Check code**. The browser compil
 
 <Playground client:load />
 
-The playground checks one Kerfettle source file at a time using WebAssembly. Source stays in your browser. A passing check validates the source and generates compiler IR internally. To build and execute native code on your machine, follow the [quickstart](../quickstart/).
+The playground checks one Kerfettle source file at a time using WebAssembly. Source stays in your browser. Choose **Show LLVM IR** to see the compiler output for the current source, then copy the generated text. LLVM IR is the intermediate representation used by the native backend. It shows instructions, branches and calls before the host toolchain emits machine code. To build and execute native code on your machine, follow the [quickstart](../quickstart/).

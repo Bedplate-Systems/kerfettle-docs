@@ -69,3 +69,18 @@
   .playground textarea { font-size: .76rem; }
   .playground-toolbar { align-items: flex-start; }
 }
+
+.playground-ir { border-top: 1px solid var(--page-line); }
+.playground-ir h2 { margin: 0; font-size: .99rem; }
+.playground-ir pre {
+  margin: 0;
+  max-height: 23rem;
+  overflow: auto;
+  padding: .85rem 1rem;
+  background: #24221e;
+  color: #fbf1e4;
+  font: .81rem/1.65 var(--sl-font-mono);
+  white-space: pre;
+}
+.playground-ir pre:focus-visible { outline: 2px solid #efad7f; outline-offset: -2px; }
+.playground-ir .ir-copy-status:not(:empty) { display: block; padding: .45rem 1rem; font-size: .82rem; }

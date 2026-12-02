@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowCounterClockwiseIcon, CheckCircleIcon, CodeBlockIcon } from '@phosphor-icons/react';
+import { ArrowCounterClockwiseIcon, CheckCircleIcon, CodeBlockIcon, TerminalWindowIcon } from '@phosphor-icons/react';
 import { firstProgram, writableSlices } from '../workbench/examples';
 import { maxSourceLength } from './checker';
+import type { CompileMode } from './checker';
+import IrOutput from './IrOutput';
 import type { CheckResult } from './check.worker';
 
 const examples = [firstProgram, writableSlices] as const;
@@ -17,7 +19,8 @@ export default function Playground() {
   const editor = useRef<HTMLTextAreaElement>(null);
   const busy = status.kind === 'checking';
   const controlsDisabled = !ready || busy;
-  const diagnostic = status.kind === 'checked' ? status.diagnostic : null;
+  const output = status.kind === 'checked' ? status.output : null;
+  const diagnostic = output?.diagnostic;
 
   useEffect(() => {
     setReady(true);
@@ -32,8 +35,8 @@ export default function Playground() {
     setStatus({ kind: 'ready' });
   }
 
-  function runCheck() {
-    if (pending.current) return;
+  function runCheck(mode: CompileMode = 'check') {
+    if (!ready || pending.current) return;
     setStatus({ kind: 'checking' });
     try {
       const worker = new Worker(new URL('./check.worker.ts', import.meta.url), { type: 'module' });
@@ -49,8 +52,8 @@ export default function Playground() {
       };
       worker.onmessage = (event: MessageEvent<CheckResult>) => finish(event.data);
       worker.onerror = () => finish({ kind: 'unavailable' });
-      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker.wasm', window.location.origin);
-      worker.postMessage({ source, url: url.href });
+      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker-ir.wasm', window.location.origin);
+      worker.postMessage({ source, url: url.href, mode });
     } catch {
       pending.current?.();
       setStatus({ kind: 'unavailable' });
@@ -102,15 +105,18 @@ export default function Playground() {
         }}
       />
       <div className="playground-actions">
-        <button type="button" className="playground-check" disabled={controlsDisabled} onClick={runCheck}>
+        <button type="button" className="playground-check" disabled={controlsDisabled} onClick={() => runCheck()}>
           <CheckCircleIcon size={17} aria-hidden="true" /> {!ready ? 'Loading editor…' : busy ? 'Checking…' : 'Check code'}
+        </button>
+        <button type="button" className="playground-reset" disabled={controlsDisabled} onClick={() => runCheck('ir')}>
+          <TerminalWindowIcon size={16} aria-hidden="true" /> Show LLVM IR
         </button>
         <kbd>Ctrl / ⌘ + Enter</kbd>
       </div>
       <div className="playground-result" id="playground-result" role="status" data-status={status.kind}>
         {status.kind === 'ready' && 'Kerfettle 0.1.8 · Browser compiler'}
         {status.kind === 'checking' && 'Checking the source…'}
-        {status.kind === 'checked' && !diagnostic && 'Check passed. No compiler errors.'}
+        {output && !diagnostic && (output.ir === null ? 'Check passed. No compiler errors.' : 'LLVM IR generated.')}
         {status.kind === 'unavailable' && 'The browser compiler could not finish. Try again or check a smaller example.'}
         {diagnostic && (
           <>
@@ -120,6 +126,7 @@ export default function Playground() {
           </>
         )}
       </div>
+      {output?.ir && <IrOutput ir={output.ir} />}
     </section>
   );
 }

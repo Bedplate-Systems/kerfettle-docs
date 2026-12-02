@@ -2,6 +2,9 @@ type Exports = {
   memory: WebAssembly.Memory;
   prepare(size: number): number;
   check(): number;
+  emit_ir(): number;
+  ir_size(): number;
+  ir(): number;
   message(): number;
 };
 
@@ -12,9 +15,16 @@ export type Diagnostic = {
   range?: { start: number; end: number; line: number; column: number };
 };
 
-export function checkSource(module: WebAssembly.Module, source: string): Diagnostic | null {
+export type CompileMode = 'check' | 'ir';
+export type Compilation = { diagnostic: Diagnostic | null; ir: string | null };
+
+export function compileSource(
+  module: WebAssembly.Module,
+  source: string,
+  mode: CompileMode,
+): Compilation {
   if (source.length > maxSourceLength) {
-    return { message: 'This example exceeds the playground source limit.' };
+    return { ir: null, diagnostic: { message: 'This example exceeds the playground source limit.' } };
   }
 
   const bytes = new TextEncoder().encode(source);
@@ -22,10 +32,19 @@ export function checkSource(module: WebAssembly.Module, source: string): Diagnos
   const api = new WebAssembly.Instance(module).exports as Exports;
   const offset = api.prepare(bytes.length);
   new Uint8Array(api.memory.buffer, offset, bytes.length).set(bytes);
-  const size = api.check();
-  if (size === 0) return null;
+  const diagnosticSize = mode === 'ir' ? api.emit_ir() : api.check();
+  if (diagnosticSize === 0) {
+    const ir = mode === 'ir'
+      ? decoder.decode(new Uint8Array(api.memory.buffer, api.ir(), api.ir_size()))
+      : null;
+    return { ir, diagnostic: null };
+  }
 
-  const error = decoder.decode(new Uint8Array(api.memory.buffer, api.message(), size));
+  const error = decoder.decode(new Uint8Array(api.memory.buffer, api.message(), diagnosticSize));
+  return { ir: null, diagnostic: locateError(error, source, bytes, decoder) };
+}
+
+function locateError(error: string, source: string, bytes: Uint8Array, decoder: TextDecoder): Diagnostic {
   const located = /^bytes? (\d+)(?:\.\.(\d+))?: (.*)$/s.exec(error);
   if (!located) return { message: error };
 
