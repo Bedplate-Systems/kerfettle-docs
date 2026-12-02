@@ -32,7 +32,7 @@ fn main() -> i32 {
 
 | Type | Values | Common operations |
 | --- | --- | --- |
-| `i32` | Signed 32-bit integers, such as `42` | `+`, `-`, `*`, `/`, `%`, bitwise operators, comparisons |
+| `i32` | Signed 32-bit integers, such as `42`, `0xFF` and `0b1010` | `+`, `-`, `*`, `/`, `%`, bitwise operators, comparisons |
 | `bool` | `true` and `false` | `!`, `&&`, `||`, `==`, `!=` |
 | `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
 
@@ -74,6 +74,14 @@ Use `|` to set bits, `&` to test or keep bits, `^` to toggle bits, and `~` to in
 
 <Code code={bitFlags.source} lang="kerfettle" title={bitFlags.file} />
 
-The example starts with read and write flags, toggles execute and clears write. Save it as `flags.kft` and run `cargo run -- test flags.kft` from the 0.1.11 compiler checkout. The command prints `PASS flags.kft`. You can also choose **Bit flags** in the [playground](../playground/).
+The example starts with read and write flags, toggles execute and clears write. Save it as `flags.kft` and run `cargo run -- test flags.kft` from the 0.1.12 compiler checkout. The command prints `PASS flags.kft`. You can also choose **Bit flags** in the [playground](../playground/).
 
 [Bitwise rules and precedence](https://github.com/Bedplate-Systems/kerfettle/blob/a9ecf6ca3256f2012ddbc1d88944ac46bb5c674e/spec/bitwise.md).
+
+## Numeric literals
+
+Write an integer in decimal, hexadecimal or binary. Use `0x` before hexadecimal digits and `0b` before binary digits. Uppercase prefixes work as well. A hexadecimal or binary literal is a 32-bit bit pattern interpreted as `i32`. For example, `0xFFFF_FFFF` is `-1` and `0x8000_0000` is the minimum signed integer.
+
+Use underscores between digits to make values easier to read. Try `1_000`, `0xFF_00`, `0b1010_0101`, or `12_345.6_25`. An underscore at the end of a number, next to the radix prefix or decimal point, or next to another underscore causes a diagnostic. In `0b102`, the checker points to `2`.
+
+The [Bit flags example](#bit-flags-and-shifts) uses literals in all three bases. [Numeric literal specification](https://github.com/Bedplate-Systems/kerfettle/blob/04a92dde3dc3b9e3d2d00938e0f01076f676bc5d/spec/numeric-literals.md).

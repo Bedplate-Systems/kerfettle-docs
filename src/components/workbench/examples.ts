@@ -90,9 +90,9 @@ export const bitFlags = {
   file: 'flags.kft',
   source: [
     'fn main() -> i32 {',
-    '    let read = 1;',
-    '    let write = 1 << 1;',
-    '    let execute = 1 << 2;',
+    '    let read = 0b0001;',
+    '    let write = 0x02;',
+    '    let execute = 0b0000_0001 << 2;',
     '    var flags = read | write;',
     '    flags = flags ^ execute;',
     '    flags = flags & ~write;',

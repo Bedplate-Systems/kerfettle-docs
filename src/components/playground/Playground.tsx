@@ -52,7 +52,7 @@ export default function Playground() {
       };
       worker.onmessage = (event: MessageEvent<CheckResult>) => finish(event.data);
       worker.onerror = () => finish({ kind: 'unavailable' });
-      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker-0.1.11.wasm', window.location.origin);
+      const url = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'checker-0.1.12.wasm', window.location.origin);
       worker.postMessage({ source, url: url.href, mode });
     } catch {
       pending.current?.();
@@ -114,7 +114,7 @@ export default function Playground() {
         <kbd>Ctrl / ⌘ + Enter</kbd>
       </div>
       <div className="playground-result" id="playground-result" role="status" data-status={status.kind}>
-        {status.kind === 'ready' && 'Kerfettle 0.1.11 · Browser compiler'}
+        {status.kind === 'ready' && 'Kerfettle 0.1.12 · Browser compiler'}
         {status.kind === 'checking' && 'Checking the source…'}
         {output && !diagnostic && (output.ir === null ? 'Check passed. No compiler errors.' : 'LLVM IR generated.')}
         {status.kind === 'unavailable' && 'The browser compiler could not finish. Try again or check a smaller example.'}

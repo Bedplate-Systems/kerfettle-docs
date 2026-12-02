@@ -4,7 +4,7 @@ import test from 'node:test';
 import { compileSource, maxSourceLength } from '../src/components/playground/checker.ts';
 import { bitFlags, controlFlow, firstProgram, integerArithmetic, writableSlices } from '../src/components/workbench/examples.ts';
 
-const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.11.wasm', import.meta.url)));
+const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.12.wasm', import.meta.url)));
 
 test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, firstProgram.source, 'check').diagnostic, null);
