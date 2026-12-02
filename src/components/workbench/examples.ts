@@ -101,3 +101,19 @@ export const bitFlags = {
     '}',
   ].join('\n'),
 } as const;
+
+export const conversions = {
+  label: 'Numeric conversions',
+  file: 'conversions.kft',
+  source: [
+    'fn main() -> i32 {',
+    '    let count: i32 = 7;',
+    '    let factor: f64 = 1.5;',
+    '    let total: f64 = f64(count) * factor;',
+    '    let whole: i32 = i32(total);',
+    '    let ok: bool = whole == 10;',
+    '    if ok { return 0; }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;

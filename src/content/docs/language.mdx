@@ -4,7 +4,7 @@ description: Functions, types, bindings, expressions and control flow.
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import { bitFlags, controlFlow, integerArithmetic } from '../../components/workbench/examples';
+import { bitFlags, controlFlow, conversions, integerArithmetic } from '../../components/workbench/examples';
 
 ## Functions and bindings
 
@@ -25,6 +25,8 @@ fn main() -> i32 {
     return 1;
 }
 ```
+
+Use `let count: i32 = 7;` or `var total: f64 = 0.0;` to specify a scalar type. When you omit the annotation, the initializer determines the type. The initializer must match the declared type.
 
 `let` binds an immutable value. `var` permits reassignment with the same type. A local is visible from after initialization until the end of its block. A name already visible in a block cannot be redeclared there.
 
@@ -85,3 +87,11 @@ Write an integer in decimal, hexadecimal or binary. Use `0x` before hexadecimal 
 Use underscores between digits to make values easier to read. Try `1_000`, `0xFF_00`, `0b1010_0101`, or `12_345.6_25`. An underscore at the end of a number, next to the radix prefix or decimal point, or next to another underscore causes a diagnostic. In `0b102`, the checker points to `2`.
 
 The [Bit flags example](#bit-flags-and-shifts) uses literals in all three bases. [Numeric literal specification](https://github.com/Bedplate-Systems/kerfettle/blob/04a92dde3dc3b9e3d2d00938e0f01076f676bc5d/spec/numeric-literals.md).
+
+## Convert between integers and floating point
+
+Use `f64(value)` to convert an `i32` exactly. Use `i32(value)` on an `f64` to discard the fractional part toward zero. For example, `i32(-3.75)` gives `-3`. NaN, infinity and values that fall outside the signed 32-bit range after truncation trap. Conversions are explicit, even when an annotation gives the expected type.
+
+<Code code={conversions.source} lang="kerfettle" title={conversions.file} />
+
+Save this as `conversions.kft` and run `cargo run -- test conversions.kft` with compiler 0.1.13. A successful run prints `PASS conversions.kft`. Choose **Numeric conversions** to check the same program in the [playground](../playground/). [Conversion rules](https://github.com/Bedplate-Systems/kerfettle/blob/7f1e1919f51757a803fd3549c9ec6d951bac6873/spec/conversions.md).
