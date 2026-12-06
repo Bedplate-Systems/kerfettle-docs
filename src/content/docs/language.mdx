@@ -43,7 +43,7 @@ Use `let count: i32 = 7;` or `var total: f64 = 0.0;` to specify a scalar type. W
 
 ## Arrays and loops
 
-A local array such as `[4, 9, 2]` holds a fixed number of `i32` elements. Assigning an array to another binding copies its elements. Use [the buffer guide](../buffers/) for indexing, borrowed parameters and bounded iteration.
+A local array holds a fixed number of elements of one numeric type. For example, `[4, 9, 2]` holds `i32`, `[4i64, 9i64]` holds `i64`, and `[4.0, 9.0]` holds `f64`. Assigning an array to another binding copies its elements. Use [the buffer guide](../buffers/) for indexing, borrowed parameters and bounded iteration.
 
 [Scalar core specification](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/core.md) · [Floating-point rules](https://github.com/Bedplate-Systems/kerfettle/blob/main/spec/floating-point.md).
 
@@ -103,6 +103,6 @@ Use `i64` to hold values outside the signed 32-bit range. Append `i64` to a lite
 
 <Code code={wideIntegers.source} lang="kerfettle" title={wideIntegers.file} />
 
-Save this as `wide-integers.kft` and run `cargo run -- test wide-integers.kft` with compiler 0.1.14. A successful run prints `PASS wide-integers.kft`. Choose **64-bit integers** to check the same program in the [playground](../playground/).
+Save this as `wide-integers.kft` and run `cargo run -- test wide-integers.kft` with compiler 0.1.15. A successful run prints `PASS wide-integers.kft`. Choose **64-bit integers** to check the same program in the [playground](../playground/).
 
-A narrowing conversion with `i32(value)` traps on overflow. A conversion from `i64` to `f64` can round. Indices and lengths use `i32`, and the C ABI represents an `i64` parameter or result as `int64_t`. [Full i64 rules](https://github.com/Bedplate-Systems/kerfettle/blob/6c2fa9b5cb469e186f8f9375757c70d060d9a760/spec/i64.md).
+A narrowing conversion with `i32(value)` traps on overflow. A conversion from `i64` to `f64` can round. Indices and lengths use `i32`, and the C ABI represents an `i64` parameter or result as `int64_t`. [Full i64 rules](https://github.com/Bedplate-Systems/kerfettle/blob/4dff01d71792a0e23c255c6d26774beab778467b/spec/i64.md).

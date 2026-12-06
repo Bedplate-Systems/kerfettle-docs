@@ -24,8 +24,8 @@ On Linux run `./distance-demo`. On Windows name the link output `distance-demo.e
 | `i32` | `int32_t` |
 | `i64` | `int64_t` |
 | `f64` | `double` |
-| `[]i32` or `[]f64` | `const int32_t*` or `const double*`, followed by `int32_t length` |
-| `[]var i32` or `[]var f64` | `int32_t*` or `double*`, followed by `int32_t length` |
+| `[]i32`, `[]i64`, `[]f64` | `const int32_t*`, `const int64_t*`, `const double*`, respectively, each followed by `int32_t length` |
+| `[]var i32`, `[]var i64`, `[]var f64` | `int32_t*`, `int64_t*`, `double*`, respectively, each followed by `int32_t length` |
 
 For C++ declare the function with `extern "C"`. Keep pointer and length adjacent for each slice. Functions involving `bool` have internal linkage. Use numeric types at an exported ABI.
 

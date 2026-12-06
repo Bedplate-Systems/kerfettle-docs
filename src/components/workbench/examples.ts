@@ -134,3 +134,25 @@ export const wideIntegers = {
     '}',
   ].join('\n'),
 } as const;
+
+export const wideBuffers = {
+  label: 'Numeric buffers',
+  file: 'numeric-buffers.kft',
+  source: [
+    'fn add_one(input: []i64, out: []var i64) -> i32 {',
+    '    for i in input, out { out[i] = input[i] + 1i64; }',
+    '    return 0;',
+    '}',
+    '',
+    'fn main() -> i32 {',
+    '    let input = [5_000_000_000i64, -9i64];',
+    '    var out = [0i64, 0i64];',
+    '    let samples = [1.25, 2.5];',
+    '    let status = add_one(input, out);',
+    '    if status == 0 && out[0] == 5_000_000_001i64 && out[1] == -8i64 && samples[1] == 2.5 {',
+    '        return 0;',
+    '    }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;

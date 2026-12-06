@@ -4,15 +4,23 @@ description: Read and write borrowed buffers and iterate over shared valid indic
 ---
 
 import { Code } from '@astrojs/starlight/components';
-import { writableSlices } from '../../components/workbench/examples';
+import { wideBuffers, writableSlices } from '../../components/workbench/examples';
 
 | Declaration or value | What it provides |
 | --- | --- |
 | `[10, 20, 12]` | A fixed-size local `i32` array |
-| `input: []i32` or `input: []f64` | A read-only contiguous buffer parameter |
-| `out: []var i32` or `out: []var f64` | A contiguous buffer parameter with indexed writes |
+| `input: []i32`, `input: []i64` or `input: []f64` | A read-only contiguous buffer parameter |
+| `out: []var i32`, `out: []var i64` or `out: []var f64` | A contiguous buffer parameter with indexed writes |
 
-Read an element with `buffer[i]` and the element count with `buffer.len`. A read or write outside the buffer traps. Pass a named local array to a matching `[]i32` parameter. A `var` array can also supply `[]var i32`. Passing a slice borrows its storage for the call.
+Read an element with `buffer[i]` and the element count with `buffer.len`. Indices and lengths use `i32`. A read or write outside the buffer traps. Pass a named local array to a read-only slice of the same element type. A `var` array can also supply a writable slice. Passing a slice borrows its storage for the call.
+
+## Local numeric arrays and i64 slices
+
+The first element determines the array's element type. Every following element must have that exact type. Use the `i64` suffix for wide integer literals and a decimal point for `f64` literals. Assigning an array to a new binding copies its elements.
+
+<Code code={wideBuffers.source} lang="kerfettle" title={wideBuffers.file} />
+
+Save the example as `numeric-buffers.kft` and run `cargo run -- test numeric-buffers.kft` from the compiler repository. The test passes when the function writes both expected integers and the floating-point array returns the expected value. Choose **Numeric buffers** in the [playground](../playground/) to check the code or inspect its LLVM IR in the browser.
 
 ## Iterate across multiple buffers
 

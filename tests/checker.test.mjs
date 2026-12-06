@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { compileSource, maxSourceLength } from '../src/components/playground/checker.ts';
-import { bitFlags, controlFlow, conversions, firstProgram, integerArithmetic, wideIntegers, writableSlices } from '../src/components/workbench/examples.ts';
+import { bitFlags, controlFlow, conversions, firstProgram, integerArithmetic, wideBuffers, wideIntegers, writableSlices } from '../src/components/workbench/examples.ts';
 
-const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.14.wasm', import.meta.url)));
+const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.15.wasm', import.meta.url)));
 
 test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, firstProgram.source, 'check').diagnostic, null);
@@ -14,6 +14,14 @@ test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, bitFlags.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, conversions.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, wideIntegers.source, 'check').diagnostic, null);
+  assert.equal(compileSource(compiler, wideBuffers.source, 'check').diagnostic, null);
+});
+
+test('numeric buffers generate element-typed LLVM IR', () => {
+  const result = compileSource(compiler, wideBuffers.source, 'ir');
+  assert.equal(result.diagnostic, null);
+  assert.match(result.ir, /getelementptr(?: inbounds)? i64/);
+  assert.match(result.ir, /load double/);
 });
 
 test('UTF-8 compiler offsets select the correct UTF-16 range', () => {
