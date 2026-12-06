@@ -38,6 +38,7 @@ Use `let count: i32 = 7;` or `var total: f64 = 0.0;` to specify a scalar type. W
 | `i64` | Signed 64-bit integers, such as `5_000_000_000i64` | Arithmetic, bitwise operators, comparisons |
 | `bool` | `true` and `false` | `!`, `&&`, `||`, `==`, `!=` |
 | `f64` | Binary64 floating point, such as `1.25` | `+`, `-`, `*`, `/`, comparisons |
+| Named [structs](../structs/) | Groups of scalar fields, such as `Sample(4, 1.5)` | Construction, field access, value copies |
 
 `if` and `while` require a boolean condition. Arithmetic operands have matching types. Use prefix minus to write `-4` or `-4.0`, or to negate a numeric expression. Integer addition, subtraction and multiplication wrap modulo 2³². Floating-point operations use binary64 rounding in the default host environment.
 

@@ -1,0 +1,23 @@
+---
+title: Structs
+description: Group related values, copy them and update individual fields.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import { structValues } from '../../components/workbench/examples';
+
+A struct gives a name to a group of fields. Declare it before the first function. A field has type `i32`, `i64`, `f64`, or `bool`. Use the struct name as a constructor and supply one argument per field in declaration order.
+
+<Code code={structValues.source} lang="kerfettle" title={structValues.file} />
+
+Save the example as `sample.kft` and run `cargo run -- test sample.kft` from the [compiler checkout](../quickstart/). The command prints `PASS sample.kft` when the original and updated values match the expected results. Select **Structs** in the [playground](../playground/) to check the source or inspect its LLVM IR in your browser.
+
+## Read, copy and update
+
+Use `original.scale` to read a field of a named binding. A `var` binding allows field assignment. A `let` binding or function parameter is immutable. Copy a parameter into a local `var` to modify it. Assignments, calls and returns copy the struct value, so changing one copy leaves the others intact.
+
+Structs have distinct types by name, even when their fields match. Compare individual fields when you need to test equality. Nested structs and buffers of structs are future work.
+
+## Call from C or C++
+
+Keep struct values inside the Kerfettle module. Expose a wrapper that takes numerics or slices and returns a numeric value. This lets C and C++ programs call the code through the supported host ABI. [Host integration example](../embedding/#call-a-wrapper-that-uses-structs) · [Full struct specification](https://github.com/Bedplate-Systems/kerfettle/blob/27ac62fabf9c59886ab9e5b1ab3aa95cf6961208/spec/structs.md).

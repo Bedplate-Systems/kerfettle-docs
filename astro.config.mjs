@@ -28,7 +28,7 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/Bedplate-Systems/kerfettle-docs/edit/main' },
       sidebar: [
         { label: 'Start here', items: [{ slug: 'quickstart' }, { slug: 'playground' }, { slug: 'editor' }] },
-        { label: 'Learn Kerfettle', items: [{ slug: 'language' }, { slug: 'buffers' }] },
+        { label: 'Learn Kerfettle', items: [{ slug: 'language' }, { slug: 'structs' }, { slug: 'buffers' }] },
         { label: 'Reference', items: [{ slug: 'cli' }, { slug: 'embedding' }, { slug: 'performance' }] },
       ],
     }),

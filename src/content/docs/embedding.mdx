@@ -27,7 +27,7 @@ On Linux run `./distance-demo`. On Windows name the link output `distance-demo.e
 | `[]i32`, `[]i64`, `[]f64` | `const int32_t*`, `const int64_t*`, `const double*`, respectively, each followed by `int32_t length` |
 | `[]var i32`, `[]var i64`, `[]var f64` | `int32_t*`, `int64_t*`, `double*`, respectively, each followed by `int32_t length` |
 
-For C++ declare the function with `extern "C"`. Keep pointer and length adjacent for each slice. Functions involving `bool` have internal linkage. Use numeric types at an exported ABI.
+For C++ declare the function with `extern "C"`. Keep pointer and length adjacent for each slice. Functions taking or returning `bool` or a struct have internal linkage. Use the supported numeric and slice types in exported signatures.
 
 Keep the storage aligned, initialized and alive for the call. Supply writable storage for a writable slice. A null pointer is valid with length zero. Negative lengths and nonempty null pointers trap. The host must ensure the allocation covers the given length and prevent conflicting concurrent access.
 
@@ -46,3 +46,14 @@ clang++ caller.cpp add-pairs.o -o add-pairs-demo
 ```
 
 Run `./add-pairs-demo` on Linux. On Windows link as `add-pairs-demo.exe` and run `.\add-pairs-demo.exe`. The process exits with code zero when both outputs are correct.
+
+## Call a wrapper that uses structs
+
+The compiler repository has a Kerfettle wrapper that packs three numeric arguments into a struct, updates a copy and returns a numeric score. The C caller compares 204 inputs to its own calculation.
+
+```sh
+cargo run -- build tests/integration/struct-wrapper.kft --object -o struct-wrapper.o
+clang tests/integration/struct-wrapper.c struct-wrapper.o -o struct-demo
+```
+
+Run `./struct-demo` on Linux. On Windows use `-o struct-demo.exe` and run `.\struct-demo.exe`. Exit code zero means all 204 comparisons passed.

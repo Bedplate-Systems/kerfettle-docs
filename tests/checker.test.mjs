@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { compileSource, maxSourceLength } from '../src/components/playground/checker.ts';
-import { bitFlags, controlFlow, conversions, firstProgram, integerArithmetic, wideBuffers, wideIntegers, writableSlices } from '../src/components/workbench/examples.ts';
+import { bitFlags, controlFlow, conversions, firstProgram, integerArithmetic, structValues, wideBuffers, wideIntegers, writableSlices } from '../src/components/workbench/examples.ts';
 
-const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.15.wasm', import.meta.url)));
+const compiler = await WebAssembly.compile(await readFile(new URL('../public/checker-0.1.16.wasm', import.meta.url)));
 
 test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, firstProgram.source, 'check').diagnostic, null);
@@ -15,6 +15,18 @@ test('the real browser compiler checks the playground examples', () => {
   assert.equal(compileSource(compiler, conversions.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, wideIntegers.source, 'check').diagnostic, null);
   assert.equal(compileSource(compiler, wideBuffers.source, 'check').diagnostic, null);
+  assert.equal(compileSource(compiler, structValues.source, 'check').diagnostic, null);
+});
+
+test('structs produce aggregate IR and report unknown fields', () => {
+  const result = compileSource(compiler, structValues.source, 'ir');
+  assert.equal(result.diagnostic, null);
+  assert.match(result.ir, /define internal %record\.0 @with_scale/);
+  assert.match(result.ir, /getelementptr inbounds %record\.0/);
+  const invalid = structValues.source.replace('original.scale', 'original.missing');
+  const { diagnostic } = compileSource(compiler, invalid, 'check');
+  assert.match(diagnostic.message, /Sample has no field missing/);
+  assert.equal(invalid.slice(diagnostic.range.start, diagnostic.range.end), 'original.missing');
 });
 
 test('numeric buffers generate element-typed LLVM IR', () => {

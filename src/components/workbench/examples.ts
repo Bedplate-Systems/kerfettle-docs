@@ -156,3 +156,29 @@ export const wideBuffers = {
     '}',
   ].join('\n'),
 } as const;
+
+export const structValues = {
+  label: 'Structs',
+  file: 'sample.kft',
+  source: [
+    'struct Sample {',
+    '    count: i32,',
+    '    scale: f64,',
+    '}',
+    '',
+    'fn with_scale(sample: Sample, scale: f64) -> Sample {',
+    '    var changed = sample;',
+    '    changed.scale = scale;',
+    '    return changed;',
+    '}',
+    '',
+    'fn main() -> i32 {',
+    '    let original = Sample(4, 1.5);',
+    '    let changed = with_scale(original, 2.5);',
+    '    if original.scale == 1.5 && changed.scale == 2.5 && changed.count == 4 {',
+    '        return 0;',
+    '    }',
+    '    return 1;',
+    '}',
+  ].join('\n'),
+} as const;
